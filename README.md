@@ -181,7 +181,53 @@ Bước tổng hợp sử dụng bốn CSV có sẵn trong `my_experiments/` g�
 
 Ví dụ trên Domino tại MPR = 8, PUCC-R đạt WSC 574, CRM đạt 846 và PUCC-C đạt 1.782. PUCC-R có chi phí thấp nhất trong ba phương pháp ở cấu hình này. Khi xem các thử nghiệm Jaccard, cần kiểm tra cả quyền thừa vì độ bao phủ 100% vẫn có thể đi kèm cấp dư quyền.
 
-## 8. Xử lý lỗi thường gặp
+## 8. Giới thiệu các bảng và biểu đồ thực nghiệm
+
+Để đánh giá một kết quả, em kiểm tra quyền bị thiếu và quyền được cấp thêm trước, sau đó mới so sánh WSC và thời gian chạy. Hai nhóm hình dưới đây được đánh số riêng trong từng thư mục. Nhấn vào tên bảng hoặc số hình để mở tệp tương ứng.
+
+### 8.1. Bảng số liệu dùng để so sánh các phương pháp
+
+| Bảng | Mỗi dòng thể hiện điều gì? | Cách sử dụng |
+|---|---|---|
+| [So sánh hai bộ dữ liệu](my_experiments/comparison_two_datasets.csv) | Một thuật toán tại một mức MPR trên một bộ dữ liệu | Lọc cùng `dataset` và `mpr`, rồi so sánh `roles`, `ua`, `pa` và `wsc` |
+| [Tổng hợp PUCC-IDF](my_experiments/comparison_figures/idf_summary.csv) | Một tổ hợp ma trận, tiêu chí chọn người dùng và cách chọn quyền | Giữ cố định các cột còn lại để xem tác động của một tham số |
+| [Cấu hình PUCC-IDF tốt nhất](my_experiments/comparison_figures/best_idf_configs.csv) | Cấu hình có WSC thấp nhất trong các cấu hình đã thử cho từng bộ dữ liệu và MPR | Tra lại thông số để chạy thử. Ô thời gian trống nghĩa là bảng thiếu số liệu đó |
+| [Tổng hợp Jaccard Union](my_experiments/comparison_figures/jaccard_union_summary.csv) | Một ngưỡng khoảng cách trên bộ tổng hợp | Đọc đồng thời số vai trò, WSC và số cặp người dùng – quyền được cấp dư |
+
+### 8.2. Mười biểu đồ so sánh trong `comparison_figures/`
+
+| Biểu đồ | Câu hỏi cần trả lời khi đọc hình |
+|---|---|
+| [01 · Số vai trò](my_experiments/comparison_figures/01_roles.png) | Khi thay đổi MPR, mỗi phương pháp cần bao nhiêu vai trò? |
+| [02 · Chi phí WSC](my_experiments/comparison_figures/02_wsc.png) | Tại cùng MPR, phương pháp nào có tổng chi phí thấp nhất? |
+| [03 · Liên kết UA](my_experiments/comparison_figures/03_ua.png) | Cần bao nhiêu lượt gán vai trò cho người dùng? |
+| [04 · Liên kết PA](my_experiments/comparison_figures/04_pa.png) | Cần bao nhiêu lượt gán quyền cho các vai trò? |
+| [05 · Thời gian chạy](my_experiments/comparison_figures/05_runtime.png) | Thuật toán nào chạy nhanh hơn? Trục thời gian dùng giây và thang logarit, nên so sánh theo tỷ lệ |
+| [06 · Mức giảm WSC](my_experiments/comparison_figures/06_wsc_reduction.png) | Tiết kiệm bao nhiêu phần trăm so với mốc một vai trò cho mỗi người? Giá trị âm nghĩa là chi phí tăng |
+| [07 · Cách chọn quyền](my_experiments/comparison_figures/07_idf_selection.png) | Khi cố định `upa` và `len`, WSC thay đổi thế nào giữa chọn theo thứ tự, ngẫu nhiên và IDF? |
+| [08 · So sánh cấu hình IDF tốt nhất](my_experiments/comparison_figures/08_best_idf_comparison.png) | Cấu hình IDF có WSC thấp nhất ở từng MPR đạt kết quả ra sao so với các phương pháp khác? |
+| [09 · Số vai trò khi gom nhóm](my_experiments/comparison_figures/09_jaccard_union_roles.png) | Khi tăng ngưỡng khoảng cách Jaccard, số vai trò còn lại là bao nhiêu? |
+| [10 · WSC và quyền dư](my_experiments/comparison_figures/10_jaccard_union_tradeoff.png) | Chi phí giảm đi kèm bao nhiêu cặp quyền được cấp thêm? Hai đường biểu diễn hai đại lượng khác nhau |
+
+**Ví dụ đọc Hình 01–04.** Trên Domino, PUCC-R giảm từ 98 xuống 51 vai trò khi MPR tăng từ 3 lên 8. UA giảm từ 347 xuống 227 nhưng PA tăng từ 262 lên 296. Cộng ba thành phần cho thấy WSC vẫn giảm từ 707 xuống 574. Đây là lý do cần xem cả UA và PA khi giải thích biến động WSC.
+
+**Ví dụ đọc Hình 09–10.** Bảng Jaccard Union đi kèm chỉ có số liệu cho `synt_5k_4k.txt`. Khi ngưỡng tăng từ 0,2 lên 0,8, WSC giảm từ 20.122 xuống 13.889 nhưng số cặp quyền dư tăng từ 145 lên 12.121. Nếu yêu cầu giữ nguyên quyền ban đầu, cả hai cấu hình đều chưa đáp ứng.
+
+### 8.3. Năm biểu đồ đối chiếu Bảng 17 trong `paper_comparison_final/`
+
+Các hình này dùng bộ `synt_5k_4k.txt`. Mỗi cột trong các bảng 03–05 tương ứng một mức MPR, mỗi hàng là một biến thể. Đọc cùng một ô ở ba bảng để lần lượt xem WSC thực nghiệm, WSC tham chiếu và sai lệch.
+
+| Biểu đồ | Bảng nguồn và cách đọc |
+|---|---|
+| [Hình 01 · Đối chiếu WSC](my_experiments/paper_comparison_final/Hinh_01_Doi_chieu_WSC.png) | So sánh [bảng 03](my_experiments/paper_comparison_final/03_actual_wsc_table.csv) với [bảng 04](my_experiments/paper_comparison_final/04_paper_wsc_table.csv) theo cùng biến thể và MPR |
+| [Hình 02 · Bản đồ sai lệch](my_experiments/paper_comparison_final/Hinh_02_Heatmap_sai_lech.png) | Tra [bảng 05](my_experiments/paper_comparison_final/05_error_percentage_table.csv). Giá trị 0 là trùng khớp, dương là cao hơn và âm là thấp hơn tham chiếu |
+| [Hình 03 · Tỷ lệ tái lập](my_experiments/paper_comparison_final/Hinh_03_Ty_le_tai_lap.png) | Đếm `exact_match=True` trong [bảng 02](my_experiments/paper_comparison_final/02_full_paper_comparison.csv). MPR 4, 8, 12 và 16 lần lượt có 8, 10, 12 và 12 cấu hình trùng trên tổng số 12 cấu hình mỗi mức |
+| [Hình 04 · Thời gian chạy](my_experiments/paper_comparison_final/Hinh_04_Runtime.png) | So sánh `runtime_mean` tính bằng giây. Mở [bảng 01](my_experiments/paper_comparison_final/01_combined_raw_results.csv) để xem từng lượt chạy |
+| [Hình 05 · WSC tốt nhất](my_experiments/paper_comparison_final/Hinh_05_Best_WSC.png) | Tìm giá trị nhỏ nhất của từng cột trong bảng 03. Đối chiếu tên biến thể với [báo cáo 06](my_experiments/paper_comparison_final/06_final_report.txt) |
+
+**Hai phép kiểm tra khác nhau.** Cột `exact` trong kết quả CRM cho biết quyền dựng lại có trùng với quyền ban đầu hay không. Cột `exact_match` trong bảng đối chiếu cho biết WSC có trùng số liệu bài báo hay không. Một phương án có thể giữ đúng quyền dù WSC khác giá trị tham chiếu.
+
+## 9. Xử lý lỗi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -192,6 +238,6 @@ Ví dụ trên Domino tại MPR = 8, PUCC-R đạt WSC 574, CRM đạt 846 và P
 | Excel hiển thị CSV trong một cột | Dùng Data → From Text/CSV, chọn UTF-8 và dấu phẩy |
 | Báo cáo thiếu lượt chạy | Kiểm tra hai CSV đầu vào, chạy lại lần lượt các lệnh ở mục 6B nếu lần trước bị ngắt |
 
-## 9. Nguồn và phạm vi đối chiếu
+## 10. Nguồn và phạm vi đối chiếu
 
 Đồ án sử dụng [kho mã rm-idf](https://github.com/carblu/rm-idf) làm cơ sở. Có thể xem [bản ghi thay đổi](source_changes.txt) và [thông tin dữ liệu](manifest.csv) để phân biệt mã nguồn nền với phần thực nghiệm. Các giá trị tham chiếu của Bảng 17 được khai báo trong `compare_full_paper.py`. Khi kiểm tra độc lập, đối chiếu các giá trị này với tài liệu nghiên cứu. Thời gian thực thi phụ thuộc máy và môi trường Python.
