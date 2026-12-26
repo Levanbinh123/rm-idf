@@ -166,9 +166,6 @@ Mỗi mức có 8 biến thể chạy một lần và 4 biến thể ngẫu nhi�
 | `06_final_report.txt` | Tổng kết và cấu hình có WSC thấp nhất tại từng MPR |
 | `Hinh_01` đến `Hinh_05` | Đối chiếu WSC, sai lệch, tỷ lệ tái lập, thời gian và WSC tốt nhất |
 
-**Ví dụ đối chiếu.** Tại MPR = 4, OLF đạt 16.598, trùng giá trị tham chiếu. OLR có WSC trung bình 16.621,33 so với 16.608, lệch khoảng 0,080283%. Đây là sai lệch tuyệt đối theo phần trăm lớn nhất trong bảng. Cả sáu trường hợp chênh lệch đều thuộc nhóm chọn ngẫu nhiên.
-
-Ở MPR = 12 và 16, OIF đạt WSC **16.304**. Mốc một vai trò cho mỗi người là 4.875 + 4.875 + 13.787 = 23.537. Mức giảm tương ứng khoảng **30,73%**. Mốc này dùng để đo chi phí ban đầu và có thể vượt giới hạn MPR của từng cấu hình.
 
 ## 7. Xem thêm kết quả trên hai bộ dữ liệu
 
@@ -209,9 +206,6 @@ Ví dụ trên Domino tại MPR = 8, PUCC-R đạt WSC 574, CRM đạt 846 và P
 | [09 · Số vai trò khi gom nhóm](my_experiments/comparison_figures/09_jaccard_union_roles.png) | Khi tăng ngưỡng khoảng cách Jaccard, số vai trò còn lại là bao nhiêu? |
 | [10 · WSC và quyền dư](my_experiments/comparison_figures/10_jaccard_union_tradeoff.png) | Chi phí giảm đi kèm bao nhiêu cặp quyền được cấp thêm? Hai đường biểu diễn hai đại lượng khác nhau |
 
-**Ví dụ đọc Hình 01–04.** Trên Domino, PUCC-R giảm từ 98 xuống 51 vai trò khi MPR tăng từ 3 lên 8. UA giảm từ 347 xuống 227 nhưng PA tăng từ 262 lên 296. Cộng ba thành phần cho thấy WSC vẫn giảm từ 707 xuống 574. Đây là lý do cần xem cả UA và PA khi giải thích biến động WSC.
-
-**Ví dụ đọc Hình 09–10.** Bảng Jaccard Union đi kèm chỉ có số liệu cho `synt_5k_4k.txt`. Khi ngưỡng tăng từ 0,2 lên 0,8, WSC giảm từ 20.122 xuống 13.889 nhưng số cặp quyền dư tăng từ 145 lên 12.121. Nếu yêu cầu giữ nguyên quyền ban đầu, cả hai cấu hình đều chưa đáp ứng.
 
 ### 8.3. Năm biểu đồ đối chiếu Bảng 17 trong `paper_comparison_final/`
 
@@ -225,7 +219,6 @@ Các hình này dùng bộ `synt_5k_4k.txt`. Mỗi cột trong các bảng 03–
 | [Hình 04 · Thời gian chạy](my_experiments/paper_comparison_final/Hinh_04_Runtime.png) | So sánh `runtime_mean` tính bằng giây. Mở [bảng 01](my_experiments/paper_comparison_final/01_combined_raw_results.csv) để xem từng lượt chạy |
 | [Hình 05 · WSC tốt nhất](my_experiments/paper_comparison_final/Hinh_05_Best_WSC.png) | Tìm giá trị nhỏ nhất của từng cột trong bảng 03. Đối chiếu tên biến thể với [báo cáo 06](my_experiments/paper_comparison_final/06_final_report.txt) |
 
-**Hai phép kiểm tra khác nhau.** Cột `exact` trong kết quả CRM cho biết quyền dựng lại có trùng với quyền ban đầu hay không. Cột `exact_match` trong bảng đối chiếu cho biết WSC có trùng số liệu bài báo hay không. Một phương án có thể giữ đúng quyền dù WSC khác giá trị tham chiếu.
 
 ## 9. Xử lý lỗi thường gặp
 
