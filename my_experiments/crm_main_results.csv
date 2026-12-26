@@ -1,0 +1,4 @@
+dataset,algorithm,mpr,roles,ua,pa,wsc,valid,original_users,correct_users,incorrect_users,original_users_valid,verify,runtime
+synt_5k_4k.txt,CRM,3,3010,9258,4793,17061,True,4875,4875,0,True,1966,847.9179412999947
+synt_5k_4k.txt,CRM,8,2799,8752,4733,16284,True,4875,4875,0,True,1966,2072.5054735000012
+synt_5k_4k.txt,CRM,16,2795,8750,4729,16274,True,4875,4875,0,True,1966,1832.2436020999958

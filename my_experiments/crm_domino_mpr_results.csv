@@ -1,0 +1,5 @@
+dataset,algorithm,mpr,roles,ua,pa,wsc,valid,verify,runtime,wsc_correct,original_users,correct_users,incorrect_users,clusters,model_n,cluster_pairs,verify_counted_pairs,original_pairs,reconstructed_pairs,missing,excess,coverage,precision,exact
+domino.txt,CRM,3,158,350,437,945,True,93,0.019248999999945227,True,79,79,0,23,730,637,637,730,730,0,0,1.0,1.0,True
+domino.txt,CRM,8,80,251,515,846,True,93,0.016587000000072294,True,79,79,0,23,730,637,637,730,730,0,0,1.0,1.0,True
+domino.txt,CRM,16,46,211,492,749,True,93,0.025525500000185275,True,79,79,0,23,730,637,637,730,730,0,0,1.0,1.0,True
+domino.txt,CRM,209,20,177,564,761,True,93,0.016310200000589248,True,79,79,0,23,730,637,637,730,730,0,0,1.0,1.0,True

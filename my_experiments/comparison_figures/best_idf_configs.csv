@@ -1,0 +1,7 @@
+dataset,mpr,access_matrix,minimum,selection,wsc,roles,runtime
+domino.txt,3,upa,len,idf,702.0,97.0,0.0121824000088963
+domino.txt,8,upa,len,idf,560.0,49.0,0.0085261999920476
+domino.txt,16,upa,len,idf,520.0,34.0,0.0082993000105489
+synt_5k_4k.txt,3,uncupa,len,first,16991.0,2997.0,
+synt_5k_4k.txt,8,upa,idf,idf,16316.0,2839.0,
+synt_5k_4k.txt,16,upa,idf,first,16304.0,2833.0,

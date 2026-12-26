@@ -1,0 +1,33 @@
+FULL PAPER REPRODUCTION - TABLE 17
+======================================================================
+Total raw runs: 80
+Total configurations: 48
+Exact matches: 42/48
+Exact match rate: 87.50%
+Maximum absolute error: 0.080283%
+Mean absolute error: 0.003895%
+All valid: True
+Expected run counts: True
+
+EXACT MATCHES BY MPR
+mpr
+4      8
+8     10
+12    12
+16    12
+
+BEST CONFIGURATIONS
+ mpr variant  actual_wsc  wsc_reduction_pct
+   4     OII     16565.0          29.621447
+   8     OII     16316.0          30.679356
+  12     OIF     16304.0          30.730339
+  16     OIF     16304.0          30.730339
+
+NON-MATCHING CONFIGURATIONS
+ mpr variant  paper_wsc   actual_wsc  error_pct
+   4     OLR      16608 16621.333333   0.080283
+   4     OIR      16599 16607.666667   0.052212
+   4     ULR      16595 16593.000000  -0.012052
+   4     UIR      16603 16607.333333   0.026100
+   8     OLR      16332 16330.666667  -0.008164
+   8     OIR      16318 16316.666667  -0.008171

@@ -1,0 +1,3 @@
+dataset,algorithm,mpr,roles,ua,pa,wsc,valid,verify,runtime
+domino.txt,PUCC_R,209,20,158,569,747,True,0,0.0072901000021374784
+domino.txt,PUCC_C,209,20,110,624,754,True,0,0.007240999999339692

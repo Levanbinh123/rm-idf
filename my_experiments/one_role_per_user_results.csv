@@ -1,0 +1,2 @@
+﻿dataset,users,permissions,upa_pairs,roles,ua,pa,wsc,original_pairs,reconstructed_pairs,coverage_percent,excess,missing,exact_match,runtime_seconds
+domino.txt,79,231,730,79,79,730,888,730,730,100.0,0,0,True,0.000108

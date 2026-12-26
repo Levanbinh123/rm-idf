@@ -1,0 +1,2 @@
+dataset,algorithm,mpr,roles,ua,pa,wsc,valid,original_users,correct_users,incorrect_users,verify,runtime
+domino.txt,CRM,209,20,177,564,761,True,79,79,0,93,0.007869899993238505

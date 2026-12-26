@@ -1,0 +1,6 @@
+@"
+mpr,roles,ua,pa,wsc,valid,correct_users,incorrect_users,runtime
+41,29,187,523,739,True,79,0,0.008371
+104,22,179,564,765,True,79,0,0.218345
+209,20,177,564,761,True,79,0,0.007870
+"@ | Set-Content .\my_experiments\crm_mpr_summary.csv -Encoding UTF8
